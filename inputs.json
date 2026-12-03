@@ -1,0 +1,142 @@
+{
+  "boards": [
+    {
+      "id": "X1",
+      "face": "L"
+    },
+    {
+      "id": "X2",
+      "face": "R"
+    },
+    {
+      "id": "Y2",
+      "face": "R"
+    }
+  ],
+  "pair": [
+    {
+      "id": "pair1",
+      "left": "X1",
+      "right": "X2",
+      "ability": "align",
+      "maxSkew": 2
+    }
+  ],
+  "rig": [
+    {
+      "id": "s1",
+      "frame": "old",
+      "boot": "r1",
+      "kind": "sample",
+      "slot": 1,
+      "at": 5,
+      "clockGroup": "cg1"
+    },
+    {
+      "id": "s2",
+      "frame": "new",
+      "boot": "r2",
+      "kind": "loaded",
+      "board": "Y2",
+      "at": 8
+    },
+    {
+      "id": "s3",
+      "frame": "new",
+      "boot": "r2",
+      "kind": "sample",
+      "board": "Y2",
+      "at": 12,
+      "clockGroup": "cg3"
+    },
+    {
+      "id": "s4",
+      "frame": "new",
+      "boot": "r2",
+      "kind": "sample",
+      "board": "X1",
+      "at": 11,
+      "clockGroup": "cg2"
+    }
+  ],
+  "slots": [
+    {
+      "frame": "old",
+      "slot": 1,
+      "board": "X2",
+      "active": [
+        0,
+        7
+      ]
+    }
+  ],
+  "desk": [
+    {
+      "id": "d1",
+      "board": "Y2",
+      "kind": "issued",
+      "site": "line-A"
+    },
+    {
+      "id": "d2",
+      "board": "X2",
+      "kind": "returned",
+      "site": "line-A"
+    }
+  ],
+  "claims": [
+    {
+      "id": "t1",
+      "site": "line-A",
+      "need": [
+        "independent",
+        "align"
+      ]
+    },
+    {
+      "id": "t2",
+      "site": "line-B",
+      "need": [
+        "align"
+      ],
+      "held": [
+        "X1",
+        "Y2"
+      ],
+      "until": 23
+    }
+  ],
+  "observations": [
+    {
+      "id": "ok1",
+      "board": "Y2",
+      "frame": "new",
+      "scope": "independent",
+      "passed": true,
+      "at": 12
+    },
+    {
+      "id": "ok2",
+      "boards": [
+        "X1",
+        "Y2"
+      ],
+      "frame": "new",
+      "scope": "align",
+      "passed": false,
+      "at": 13
+    }
+  ],
+  "trial": [
+    {
+      "id": "tqa",
+      "boards": [
+        "X1",
+        "X2"
+      ],
+      "maxSkew": 2,
+      "clockGroup": "cg1",
+      "covered": "align"
+    }
+  ]
+}
