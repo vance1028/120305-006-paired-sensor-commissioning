@@ -1,0 +1,109 @@
+{
+  "boards": [
+    { "id": "A1", "serial": "SN-71", "face": "L" },
+    { "id": "A2", "serial": "SN-72", "face": "R" },
+    { "id": "S1", "serial": "SN-73", "face": "L" },
+    { "id": "S1b", "serial": "SN-73", "face": "R" },
+    { "id": "S2", "serial": "SN-74", "face": "R" },
+    { "id": "S3", "serial": "SN-75", "face": "L" }
+  ],
+  "pair": [
+    {
+      "id": "lineA-align",
+      "left": "A1",
+      "right": "A2",
+      "faces": { "left": "L", "right": "R" },
+      "ability": "align",
+      "maxSkew": 2
+    }
+  ],
+  "rig": [
+    { "id": "r-old-A1", "frame": "old", "boot": "old-1", "kind": "sample", "slot": 2, "at": 6, "clockGroup": "cg0", "site": "line-A" },
+    { "id": "r-old-A2", "frame": "old", "boot": "old-1", "kind": "sample", "slot": 1, "at": 7, "clockGroup": "cg0", "site": "line-A" },
+    { "id": "r-band-S1-load", "frame": "new", "boot": "b-lineB", "kind": "loaded", "slot": 1, "board": "S1", "at": 11, "site": "line-B" },
+    { "id": "r-band-S2-load", "frame": "new", "boot": "b-lineB", "kind": "loaded", "slot": 2, "board": "S2", "at": 12, "site": "line-B" },
+    { "id": "r-band-S1-sample", "frame": "new", "boot": "b-lineB", "kind": "sample", "board": "S1", "at": 15, "clockGroup": "cgB", "site": "line-B" },
+    { "id": "r-band-S2-sample", "frame": "new", "boot": "b-lineB", "kind": "sample", "board": "S2", "at": 16, "clockGroup": "cgB", "site": "line-B" },
+    { "id": "r-A2-load", "frame": "new", "boot": "b-lineA-1", "kind": "loaded", "slot": 1, "board": "A2", "at": 34, "site": "line-A" },
+    { "id": "r-S3-load", "frame": "new", "boot": "b-lineA-1", "kind": "loaded", "slot": 2, "board": "S3", "at": 36, "site": "line-A" },
+    { "id": "r-S3-sample", "frame": "new", "boot": "b-lineA-1", "kind": "sample", "board": "S3", "at": 60, "clockGroup": "cgN", "site": "line-A" },
+    { "id": "r-A2-sample", "frame": "new", "boot": "b-lineA-1", "kind": "sample", "board": "A2", "at": 61, "clockGroup": "cgN", "site": "line-A" },
+    { "id": "r-A2-window-sample", "frame": "new", "boot": "b-lineA-1", "kind": "sample", "board": "A2", "at": 61, "clockGroup": "cgW", "site": "line-A" },
+    { "id": "r-A2-slow-sample", "frame": "new", "boot": "b-lineA-1", "kind": "sample", "board": "A2", "at": 73, "clockGroup": "cgN", "site": "line-A" }
+  ],
+  "slots": [
+    { "frame": "old", "slot": 1, "site": "line-A", "board": "A2", "active": [0, 33] },
+    { "frame": "old", "slot": 2, "site": "line-A", "board": "A1", "active": [0, 33] }
+  ],
+  "desk": [
+    { "id": "d-issue-S1-B", "board": "S1", "kind": "issued", "site": "line-B", "at": 10, "serial": "SN-73" },
+    { "id": "d-issue-S2-B", "board": "S2", "kind": "issued", "site": "line-B", "at": 10, "serial": "SN-74" },
+    { "id": "d-move-A1-C", "board": "A1", "kind": "issued", "site": "line-C", "at": 33, "serial": "SN-71" },
+    { "id": "d-issue-S3-A", "board": "S3", "kind": "issued", "site": "line-A", "at": 34, "serial": "SN-75" },
+    { "id": "d-return-S2-B", "board": "S2", "kind": "returned", "site": "line-B", "at": 63 },
+    { "id": "d-return-S1-B", "board": "S1", "kind": "returned", "site": "line-B", "at": 70 },
+    { "id": "d-issue-S1-A", "board": "S1", "kind": "issued", "site": "line-A", "at": 75, "serial": "SN-73" }
+  ],
+  "claims": [
+    { "id": "clm-lineA", "site": "line-A", "need": ["independent", "align"], "pair": "lineA-align" },
+    { "id": "clm-lineB", "site": "line-B", "need": ["align"] }
+  ],
+  "observations": [
+    { "id": "ov-old-pair", "boards": ["A1", "A2"], "frame": "old", "scope": "align", "passed": true, "at": 9, "site": "line-A" },
+    { "id": "ov-trial-fail", "boards": ["S1", "S2"], "frame": "new", "scope": "align", "passed": false, "at": 18, "site": "line-B" },
+    { "id": "ov-A2-ind", "board": "A2", "frame": "new", "scope": "independent", "passed": true, "at": 37, "site": "line-A" },
+    { "id": "ov-S3-ind", "board": "S3", "frame": "new", "scope": "independent", "passed": true, "at": 37, "site": "line-A" },
+    { "id": "ov-pair-new", "boards": ["S3", "A2"], "frame": "new", "scope": "align", "passed": true, "at": 80, "site": "line-A" },
+    { "id": "ov-A1-late-ind", "board": "A1", "frame": "old", "scope": "independent", "passed": true, "at": 150, "site": "line-C" },
+    { "id": "ov-A1-late-pair", "boards": ["A1", "A2"], "frame": "old", "scope": "align", "passed": true, "at": 155, "site": "line-C" }
+  ],
+  "orders": [
+    {
+      "id": "ord-lineA-S1", "site": "line-A", "claim": "clm-lineA", "pair": "lineA-align",
+      "board": "S1", "replaces": "A1", "requestedAt": 20, "window": { "start": 20, "end": 90 }
+    },
+    {
+      "id": "ord-lineA-S1-retry", "site": "line-A", "claim": "clm-lineA", "pair": "lineA-align",
+      "board": "S1", "replaces": "A1", "requestedAt": 72, "window": { "start": 72, "end": 90 }
+    },
+    {
+      "id": "ord-lineB-S1-dup", "site": "line-B", "claim": "clm-lineB", "pair": "lineA-align",
+      "board": "S1b", "replaces": "S2", "requestedAt": 80, "window": { "start": 50, "end": 90 }
+    }
+  ],
+  "services": [
+    {
+      "id": "svc-lineA", "site": "line-A", "claim": "clm-lineA", "pair": "lineA-align",
+      "openedAt": 40, "swapAt": 33, "members": ["S3", "A2"],
+      "ports": [
+        { "id": "port-left", "board": "S3", "wired": true },
+        { "id": "port-right", "board": "A2", "wiredAt": 78 }
+      ]
+    }
+  ],
+  "trial": [
+    {
+      "id": "tr-lineB", "site": "line-B", "boards": ["S1", "S2"], "frame": "new",
+      "maxSkew": 2, "clockGroup": "cgB", "covered": "align",
+      "start": 10, "until": 60, "exclusive": true,
+      "result": {
+        "pairPass": false,
+        "passesOnlyWith": { "S2": "A2" },
+        "note": "试跑组合未通过；S2 只在另一套配对（与 A2）中通过，不能两处同时拿到 SN-74"
+      }
+    },
+    {
+      "id": "tr-lineA-old", "site": "line-A", "boards": ["A1", "A2"], "frame": "old",
+      "maxSkew": 2, "clockGroup": "cg0", "covered": "align",
+      "start": 5, "until": 95, "exclusive": true
+    }
+  ],
+  "stock": [{ "board": "S1" }, { "board": "S1b" }, { "board": "S2" }, { "board": "S3" }],
+  "drill": [
+    { "id": "step1", "at": 40, "kinds": ["slots", "trial", "service"] },
+    { "id": "step2", "at": 61, "kinds": ["trial", "service", "custody"] },
+    { "id": "step3", "at": 82, "kinds": ["request", "custody"] },
+    { "id": "step4", "at": 86, "kinds": ["service"] },
+    { "id": "step5", "at": 155, "kinds": ["late"], "since": 149, "serviceOpenedAt": 40 }
+  ]
+}
